@@ -1,7 +1,7 @@
 namespace config_migrate;
 
 import std;
-import .internal.core;
+import .internal.config_migrate_core;
 
 struct ConfigDoc {
     version:       i64      = 1,
@@ -27,7 +27,7 @@ fn migrate_diagnostic(rc: i64) -> const u8[:] {
 
 fn migrate_version(doc: ConfigDoc&, target_ver: i64) -> i64 {
     var cur = doc;
-    if !core::is_supported_version(cur.version) || !core::is_supported_version(target_ver) {
+    if !config_migrate_core::is_supported_version(cur.version) || !config_migrate_core::is_supported_version(target_ver) {
         return 1;
     }
     if target_ver < cur.version {

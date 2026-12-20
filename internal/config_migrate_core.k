@@ -1,4 +1,4 @@
-namespace core;
+namespace config_migrate_core;
 
 import std;
 
