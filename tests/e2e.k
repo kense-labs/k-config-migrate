@@ -14,5 +14,12 @@ fn main() {
     // Unsupported version rejected
     var d2 = config_migrate::ConfigDoc { version: 1, .. };
     assert(config_migrate::migrate_version(d2, 9) == 1 && d2.version == 1);
+
+    // Invalid port & diagnostics
+    var d3 = config_migrate::ConfigDoc { version: 1, port: 0, .. };
+    let rc_p = config_migrate::migrate_version(d3, 2);
+    assert(rc_p == 3 && config_migrate::migrate_diagnostic(rc_p) == "invalid_port");
+    assert(config_migrate::migrate_diagnostic(0) == "ok");
+    assert(config_migrate::migrate_diagnostic(1) == "unsupported_version");
     print("E2E OK");
 }
