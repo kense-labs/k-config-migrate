@@ -12,7 +12,7 @@ struct ConfigDoc {
     steps_applied: i64      = 0,
 }
 
-fn migrate_diagnostic(rc: i64) -> const u8[:] {
+inline fn migrate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -25,7 +25,7 @@ fn migrate_diagnostic(rc: i64) -> const u8[:] {
     return "invalid_port";
 }
 
-fn migrate_version(doc: ConfigDoc&, target_ver: i64) -> i64 {
+inline fn migrate_version(doc: ConfigDoc&, target_ver: i64) -> i64 {
     var cur = doc;
     if !config_migrate_core::is_supported_version(cur.version) || !config_migrate_core::is_supported_version(target_ver) {
         return 1;
