@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-migrate` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `latest_version`, `can_migrate`, `needs_migration`, and `migrate_to_latest` for migration planning and convenience.
+
+### Changed
+- Mutated `doc` in-place after upfront validation in `migrate_version`, avoiding a full `ConfigDoc` copy.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

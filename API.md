@@ -3,7 +3,11 @@
 建议导入名为 `config_migrate`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-migrate_version(input, options) -> Result
+migrate_version(doc, target_ver) -> i64
+migrate_to_latest(doc) -> i64
+latest_version() -> i64
+can_migrate(src_ver, target_ver) -> bool
+needs_migration(doc, target_ver) -> bool
 migrate_diagnostic(error) -> Diagnostic
 ```
 

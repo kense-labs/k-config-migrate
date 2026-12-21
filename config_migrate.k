@@ -12,6 +12,18 @@ struct ConfigDoc {
     steps_applied: i64      = 0,
 }
 
+inline fn latest_version() -> i64 {
+    return 3;
+}
+
+inline fn can_migrate(src_ver: i64, target_ver: i64) -> bool {
+    return config_migrate_core::is_supported_version(src_ver) && config_migrate_core::is_supported_version(target_ver) && target_ver >= src_ver;
+}
+
+inline fn needs_migration(doc: ConfigDoc&, target_ver: i64) -> bool {
+    return can_migrate(doc.version, target_ver) && doc.version < target_ver;
+}
+
 inline fn migrate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
@@ -26,33 +38,35 @@ inline fn migrate_diagnostic(rc: i64) -> const u8[:] {
 }
 
 inline fn migrate_version(doc: ConfigDoc&, target_ver: i64) -> i64 {
-    var cur = doc;
-    if !config_migrate_core::is_supported_version(cur.version) || !config_migrate_core::is_supported_version(target_ver) {
+    if !config_migrate_core::is_supported_version(doc.version) || !config_migrate_core::is_supported_version(target_ver) {
         return 1;
     }
-    if target_ver < cur.version {
+    if target_ver < doc.version {
         return 2;
     }
-    if cur.port <= 0 || cur.port > 65535 {
+    if doc.port <= 0 || doc.port > 65535 {
         return 3;
     }
-    while cur.version < target_ver {
-        if cur.version == 1 {
+    while doc.version < target_ver {
+        if doc.version == 1 {
             // v1 -> v2: introduce strict tls_mode default when unset
-            if cur.tls_mode[..] == "off" {
-                cur.tls_mode = "prefer";
+            if doc.tls_mode[..] == "off" {
+                doc.tls_mode = "prefer";
             }
-            cur.version = 2;
-            cur.steps_applied += 1;
-        } else if cur.version == 2 {
+            doc.version = 2;
+            doc.steps_applied += 1;
+        } else if doc.version == 2 {
             // v2 -> v3: clamp timeout_ms to safe minimum 5000ms
-            if cur.timeout_ms < 5000 {
-                cur.timeout_ms = 5000;
+            if doc.timeout_ms < 5000 {
+                doc.timeout_ms = 5000;
             }
-            cur.version = 3;
-            cur.steps_applied += 1;
+            doc.version = 3;
+            doc.steps_applied += 1;
         }
     }
-    doc = cur;
     return 0;
+}
+
+inline fn migrate_to_latest(doc: ConfigDoc&) -> i64 {
+    return migrate_version(doc, latest_version());
 }
