@@ -2,7 +2,14 @@
   "scope": "配置模式版本迁移引擎，支持 v1->v2->v3 顺序升级（键重命名、默认值注入与废弃项清理），严格拒绝降级与未知版本。",
   "domain": "覆盖源版本 0..4 与目标版本 0..4 组合（含同版本、升级、降级、越界）共 25 组样本。",
   "mutant": [
-    "if target_ver < cur.version {",
-    "if target_ver < cur.version - 5 {"
-  ]
+    "if target_ver < doc.version {",
+    "if target_ver < doc.version - 5 {"
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 25,
+    "previousSource": "a7e051608abb1e90a1a106db2a52368214703078",
+    "preservedRowsSha256": "7c22dda0f23cba16c7370a27a10186938ab88ea26ebb344e183328cf659984d3"
+  }
 }
